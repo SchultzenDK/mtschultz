@@ -28,3 +28,18 @@ I could have spent longer and made a much bigger overhaul. The tutorial and warn
 But I had tested enough to get a good idea of how powerful Claude Haiku 5.5 is.
 
 Thanks for coming to my TED talk. You are a based human.
+
+UPDATE: Apparently I'm not done rambling.
+
+I saw a comment that summarizes my whole thing about why Claude doesn't replace us.  
+"Just because you have pen and paper doesn’t mean you’re a great writer"
+
+Also! I do not think my years of writing code manually like a cave man is wasted.  
+I firmly believe that I am lucky to have experienced a time before AI coding assistants, because I believe it teaches you A LOT of both fundamental but also deep knowledge about how software is built.
+
+When putting all the work on Claude (or any kind of AI work) you become more of a director than a creator, and if you become the director without having tried being the creator, you will have trouble communicating with your team of creators.  
+You can't tell someone how a house should be built if you don't know how to build houses, and frankly, it could end up being very dangerous, because of all the rules of physics and what not.
+
+That's why I do not think my time has been wasted, and instead I am in a really good position because I have spent the time banging my head against the keyboard, and "learning the trade", and figuring out how the heck all of this works on a deeper level.
+
+Could this be the end of my TED talk? Who knows? 🤠
