@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Music Sequencer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <noscript>
+        <h1 class="noscriptWarning">YOU HAVE DISABLED JAVASCRIPT! This site will not work without JavaScript!</h1>
+    </noscript>
+
+    <header class="appHeader">
+        <h1>Music Sequencer</h1>
+        <p class="subtitle">Claude Haiku 5.5 experiment</p>
+    </header>
+
+    <nav class="links">
+        <a href="../index.html">Play frequencies</a>
+        <a href="../chords.html">Play chords</a>
+    </nav>
+
+    <details class="info">
+        <summary>Claude what now?</summary>
+        <p>
+            I was curious what I could do for free using Claude Haiku 5.5 web chat.<br>
+            Check the readme.md on github for more info<br>
+            I'm going to assume the readme will be here: <a href="https://github.com/SchultzenDK/mtschultz/tree/main/music/claude_sequencer">https://github.com/SchultzenDK/mtschultz/tree/main/music/claude_sequencer</a><br><br>
+            This is probably the most I have written myself in this entire project (you can probably tell by the unstyled link 🤠)
+        </p>
+    </details>
+
+    <details class="info">
+        <summary>Tutorial</summary>
+        <ul>
+            <li>Set BPM (song speed) in the BPM box. The song will stop playing.</li>
+            <li>Drag the BPM or Steps box left or right to change it, or type a value. Steps can't go below the last
+                step with notes.</li>
+            <li>Left-click or drag to add short notes. Right-click or drag to add long notes.</li>
+            <li>A long note keeps sounding into the next step only if that step has notes.</li>
+            <li>The waveform sets the sound. Sawtooth and square can be rough and loud.</li>
+            <li>Click any note to select it, or drag across notes to select or clear several at once. Press Start to
+                play.</li>
+            <li>Hold New Song for about two seconds to clear everything.</li>
+        </ul>
+    </details>
+
+    <details class="info warning">
+        <summary>Warnings</summary>
+        <ul>
+            <li>Sawtooth and square waveforms can be harsh and loud.</li>
+            <li>The highest notes can be harsh and loud.</li>
+            <li>Being dogshit at basic music theory can be harsh and loud.</li>
+            <li>Listening to most Danish music can be harsh and loud. (heed my words!!)</li>
+        </ul>
+    </details>
+
+    <section class="panel controls">
+        <div class="transport">
+            <button id="startBtn" class="primary">Start</button>
+            <button id="stopBtn" class="danger">Stop</button>
+            <button id="newSongBtn" class="newSongBtn" title="Hold to clear the song">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2 C13 6 18 9 18 14 A6 6 0 0 1 6 14 C6 10 8 8 9 6 C9 9 10 10 11 10 C11 7 10 4 12 2 Z" />
+                    <path d="M12 21 C10 21 9.5 19 10.5 17.5 C11 18.5 12 18 12 16 C13.5 17.5 14.5 19 12 21 Z" />
+                </svg>
+                New Song
+            </button>
+        </div>
+
+        <label class="field">BPM
+            <input type="text" id="bpmTxt" value="120">
+        </label>
+
+        <label class="field">Steps
+            <input type="text" id="stepsTxt" value="16">
+        </label>
+
+        <div class="field">
+            <span>Waveform</span>
+            <div class="waveButtons" role="group" aria-label="Waveform">
+                <button class="waveBtn" data-wave="sine" aria-pressed="true" title="Sine">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M2 12 Q5 3 7 12 T12 12 T17 12 T22 12" />
+                    </svg>
+                </button>
+                <button class="waveBtn" data-wave="triangle" aria-pressed="false" title="Triangle">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M2 18 L7 6 L12 18 L17 6 L22 18" />
+                    </svg>
+                </button>
+                <button class="waveBtn" data-wave="sawtooth" aria-pressed="false" title="Sawtooth">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M2 18 L9 6 L9 18 L16 6 L16 18 L22 6" />
+                    </svg>
+                </button>
+                <button class="waveBtn" data-wave="square" aria-pressed="false" title="Square">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M2 18 V6 H7 V18 H12 V6 H17 V18 H22 V6" />
+                    </svg>
+                </button>
+            </div>
+            <input type="hidden" id="wave" value="sine">
+        </div>
+    </section>
+
+    <div class="panel gridPanel">
+        <div id="stepGrid"></div>
+    </div>
+
+    <!-- Order matters: each file only uses what the files before it define. -->
+    <script src="js/utils.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/notes.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/grid.js"></script>
+    <script src="js/selection.js"></script>
+    <script src="js/playback.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/welcome.js"></script>
+    <script src="js/newSong.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

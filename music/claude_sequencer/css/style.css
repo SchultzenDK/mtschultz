@@ -1,0 +1,339 @@
+/* ---------- Theme ---------- */
+
+:root {
+    --bg: #07060d;
+    --panel: #0e0c1a;
+    --panel-edge: #1f1a38;
+    --text: #9d97d6;
+    --accent: #00f0ff;      /* active notes */
+    --playhead: #ff2bd6;    /* current step */
+    --note-size: 50px;      /* width and height of every note button */
+    --note-font-size: 20px;
+}
+
+body {
+    margin: 24px;
+    background: radial-gradient(ellipse at top, #1a0f2e 0%, var(--bg) 60%) fixed;
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+}
+
+/* Shared controls */
+
+button,
+select,
+input[type="text"] {
+    background: #09081a;
+    color: var(--accent);
+    border: 1px solid var(--panel-edge);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font: inherit;
+}
+
+button:hover {
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
+/* ---------- Header ---------- */
+
+.appHeader {
+    margin-bottom: 16px;
+}
+
+.appHeader h1 {
+    margin: 0;
+    color: #fff;
+    font-size: 28px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-shadow: 0 0 14px var(--accent);
+}
+
+.subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    opacity: 0.5;
+}
+
+.noscriptWarning {
+    color: var(--playhead);
+}
+
+/* ---------- Panels ---------- */
+
+.panel {
+    background: linear-gradient(180deg, var(--panel), #090716);
+    border: 1px solid var(--panel-edge);
+    border-radius: 10px;
+    box-shadow: 0 0 24px rgba(0, 240, 255, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.gridPanel {
+    padding: 14px;
+}
+
+/* ---------- Controls panel ---------- */
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+}
+
+.transport {
+    display: flex;
+    gap: 8px;
+}
+
+.field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.field input[type="text"] {
+    width: 64px;
+    text-align: center;
+}
+
+button.primary {
+    color: #001418;
+    background: var(--accent);
+    border-color: transparent;
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+}
+
+button.danger {
+    color: var(--playhead);
+    border-color: rgba(255, 43, 214, 0.4);
+}
+
+button.danger:hover {
+    box-shadow: 0 0 8px rgba(255, 43, 214, 0.5);
+}
+
+/* Waveform picker */
+
+.waveButtons {
+    display: flex;
+    gap: 4px;
+}
+
+.waveBtn {
+    width: 44px;
+    height: 36px;
+    padding: 6px;
+    display: grid;
+    place-items: center;
+    color: #4b4775;
+}
+
+.waveBtn svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.waveBtn:hover {
+    color: var(--accent);
+}
+
+.waveBtn[aria-pressed="true"] {
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+/* ---------- Links ---------- */
+
+.links {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.links a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 4px 10px;
+    border: 1px solid var(--panel-edge);
+    border-radius: 4px;
+}
+
+.links a:hover {
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
+/* ---------- Tutorial and warnings ---------- */
+
+.info {
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+}
+
+.info summary {
+    cursor: pointer;
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.info ul {
+    margin: 10px 0 4px;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.info.warning {
+    border-color: rgba(255, 43, 214, 0.35);
+}
+
+.info.warning summary {
+    color: var(--playhead);
+}
+
+/* ---------- Note grid ---------- */
+
+#stepGrid {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    user-select: none;
+    touch-action: none;
+}
+
+.stepButtons {
+    display: inline-grid;
+    gap: 2px;
+    padding: 6px 4px;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 6px;
+    transition: box-shadow 0.08s, background-color 0.08s;
+}
+
+.stepButtons.playing {
+    background-color: rgba(255, 43, 214, 0.12);
+    box-shadow: 0 0 14px rgba(255, 43, 214, 0.5);
+}
+
+.stepLabel {
+    text-align: center;
+    font: var(--note-font-size) monospace;
+    opacity: 0.5;
+}
+
+/* Note states: off, short (cyan), long (purple) */
+
+.unselectedNote,
+.selectedNote,
+.longNote {
+    width: var(--note-size);
+    height: var(--note-size);
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: var(--note-font-size) monospace;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.unselectedNote {
+    background: #0a0917;
+    color: #4b4775;
+}
+
+.selectedNote {
+    background: var(--accent);
+    color: #001418;
+    border-color: transparent;
+    box-shadow: 0 0 8px var(--accent);
+}
+
+.longNote {
+    background: #8b5cf6;
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 0 8px #8b5cf6;
+}
+
+/* ---------- New Song (hold the bomb to clear) ---------- */
+
+.newSongBtn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #ff3030;
+    border: 2px solid rgba(255, 30, 30, 0.4);
+    transition: transform 0.2s, border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+    user-select: none;
+    touch-action: none;
+}
+
+.newSongBtn.holding {
+    transition: none;
+}
+
+.newSongBtn:hover {
+    box-shadow: 0 0 8px rgba(255, 30, 30, 0.5);
+}
+
+.newSongBtn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.newSongBtn.boom {
+    animation: boom 0.45s ease-out;
+    background-color: #ffb020;
+    border-color: #ffb020;
+    color: #001418;
+}
+
+.newSongBtn.boom::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 3px solid #ffb020;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: shockwave 0.45s ease-out forwards;
+}
+
+@keyframes boom {
+    0% { transform: scale(1); filter: brightness(2); }
+    30% { transform: scale(1.35); }
+    100% { transform: scale(1); filter: none; }
+}
+
+@keyframes shockwave {
+    from { transform: scale(0.6); opacity: 1; }
+    to { transform: scale(3); opacity: 0; }
+}
